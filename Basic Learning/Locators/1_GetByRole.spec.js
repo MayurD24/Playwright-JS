@@ -4,8 +4,21 @@ test.beforeEach(async ({page}) => {
     await page.goto('https://testing.qaautomationlabs.com/');
 });
 
-// getByRole()
-test('Fill Form: getByRole()', async({page}) => {
+// getByRole() =>
+// - Buttons
+// - Links
+// - Headings (h1, h2, h3, etc.)
+// - Textboxes
+// - Checkboxes
+// - Radio buttons
+// - Dropdowns (comboboxes)
+// - Lists
+// - List items
+// - Tables
+// - Images
+// - Other elements with accessible roles
+
+test.only('Fill Form: getByRole()', async({page}) => {
     // Navigate to Form
     await page.getByRole('link', {name: 'Form'}).first().click();
     // Validate form heading

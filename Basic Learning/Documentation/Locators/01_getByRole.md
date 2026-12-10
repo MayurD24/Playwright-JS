@@ -1,399 +1,403 @@
-# Playwright `getByRole()` Reference
+# Playwright Locator -- getByRole()
 
-## 1. What is `getByRole()`?
+## 1. What is getByRole()?
 
-`getByRole()` locates an element by its **ARIA role** and, optionally,
-its **accessible name**.
+`getByRole()` identifies elements using their ARIA role and accessible
+name. It helps tests interact with a page in a way that reflects how
+users and assistive technologies understand it.
 
-It is a user-facing locator and is usually a good first choice when the
-page exposes meaningful accessibility semantics.
-
-## 2. Syntax
+### Syntax
 
 ``` javascript
-page.getByRole(role, options)
+page.getByRole('role', { name: 'accessible name' });
 ```
-
-Commonly:
-
-``` javascript
-page.getByRole('button', { name: 'Login' })
-```
-
--   `role`: the element's ARIA role, such as `button`, `link`,
-    `textbox`, or `heading`.
--   `name`: optional accessible name used to identify the intended
-    element.
-
-`getByRole()` returns a Locator. Use an action or assertion on that
-locator:
-
-``` javascript
-await page.getByRole('button', { name: 'Login' }).click();
-await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-```
-
-## 3. How roles and accessible names work
-
-An element can get its role implicitly from its HTML element, or
-explicitly through ARIA.
 
 Example:
-
-``` html
-<button>Login</button>
-```
-
-The button has an implicit `button` role and an accessible name of
-`Login`:
-
-``` javascript
-await page.getByRole('button', { name: 'Login' }).click();
-```
-
-A label can provide the accessible name of a form control:
-
-``` html
-<label for="firstname">First Name:</label>
-<input id="firstname" type="text">
-```
-
-``` javascript
-await page.getByRole('textbox', { name: 'First Name:' }).fill('Mayur');
-```
-
-The accessible name is not necessarily the same as a CSS selector, `id`,
-`name` attribute, or placeholder. It is calculated from the page's
-accessibility semantics.
-
-## 4. Common HTML elements and implicit roles
-
-These are common mappings, not a complete list. The role can depend on
-the element's attributes and context.
-
-  -----------------------------------------------------------------------
-  HTML example                        Common implicit role
-  ----------------------------------- -----------------------------------
-  `<button>`                          `button`
-
-  `<a href="/home">`                  `link`
-
-  `<input type="text">`               `textbox`
-
-  `<input type="email">`              `textbox`
-
-  `<input type="password">`           `textbox`
-
-  `<input type="tel">`                `textbox`
-
-  `<input type="url">`                `textbox`
-
-  `<input type="search">`             `searchbox`
-
-  `<input type="number">`             `spinbutton`
-
-  `<input type="checkbox">`           `checkbox`
-
-  `<input type="radio">`              `radio`
-
-  `<input type="range">`              `slider`
-
-  `<input type="button">`             `button`
-
-  `<input type="submit">`             `button`
-
-  `<input type="reset">`              `button`
-
-  `<textarea>`                        `textbox`
-
-  `<select>`                          Usually `combobox`; a `multiple`
-                                      select or a select with a size
-                                      greater than 1 generally has
-                                      `listbox`
-
-  `<option>`                          `option`
-
-  `<h1>` through `<h6>`               `heading`
-
-  `<img alt="...">`                   `img`
-
-  `<ul>` / `<ol>`                     `list`
-
-  `<li>`                              `listitem`
-
-  `<table>`                           `table`
-
-  `<tr>`                              `row`
-
-  `<td>`                              `cell`
-
-  `<th>`                              Usually `columnheader` or
-                                      `rowheader`, depending on context
-
-  `<main>`                            `main`
-
-  `<nav>`                             `navigation`
-
-  `<article>`                         `article`
-
-  `<aside>`                           `complementary`
-  -----------------------------------------------------------------------
-
-Some elements do not have a useful implicit role for `getByRole()`. For
-example, a plain `<div>` or `<span>` usually has no implicit role.
-Specialized inputs such as `date`, `time`, `color`, and `file` should
-not be assumed to map to `textbox`; inspect the page's accessibility
-semantics or use another suitable locator.
-
-## 5. Common roles to know
-
-The following are common ARIA roles that can be used with `getByRole()`
-when the page exposes them:
-
-  Role           Typical use
-  -------------- -----------------------------------------------------
-  `alert`        Important message announced to assistive technology
-  `button`       Button control
-  `checkbox`     Checkbox
-  `combobox`     Select or autocomplete control
-  `dialog`       Dialog window
-  `heading`      Heading
-  `img`          Image
-  `link`         Link
-  `list`         List
-  `listitem`     Item in a list
-  `main`         Main content
-  `menu`         Menu
-  `menuitem`     Item in a menu
-  `navigation`   Navigation region
-  `option`       Option in a listbox
-  `radio`        Radio button
-  `searchbox`    Search input
-  `slider`       Slider control
-  `spinbutton`   Numeric input
-  `status`       Status message
-  `tab`          Tab
-  `tablist`      Container of tabs
-  `tabpanel`     Tab content
-  `table`        Table
-  `textbox`      Text input
-  `tree`         Tree control
-  `treeitem`     Item in a tree
-
-Use the role that the element actually exposes. Do not choose a role
-simply because its name sounds similar to the HTML tag.
-
-## 6. Practical examples
-
-### Button
 
 ``` javascript
 await page.getByRole('button', { name: 'Submit' }).click();
 ```
 
-### Link
+-   `button` is the element's role.
+-   `Submit` is its accessible name.
 
-``` javascript
-await page.getByRole('link', { name: 'Form Authentication' }).click();
+## 2. Best Use Cases
+
+## Best Use Cases for getByRole()
+- Buttons
+- Links
+- Headings (h1, h2, h3, etc.)
+- Textboxes
+- Checkboxes
+- Radio buttons
+- Dropdowns (comboboxes)
+- Lists
+- List items
+- Tables
+- Images
+- Other elements with accessible roles
+
+
+**Recommendation:** Prefer `getByRole()` for buttons, links, headings
+and other elements with meaningful roles and accessible names.
+
+## 3. Common ARIA Roles
+
+  HTML element                Common implicit role
+  --------------------------- ---------------------------
+  `<button>`                  button
+  `<a href="">`               link
+  `<h1>`, `<h2>`, etc.        heading
+  `<input type="text">`       textbox
+  `<input type="email">`      textbox
+  `<input type="password">`   textbox
+  `<input type="number">`     spinbutton
+  `<input type="checkbox">`   checkbox
+  `<input type="radio">`      radio
+  `<input type="search">`     searchbox
+  `<select>`                  combobox
+  `<textarea>`                textbox
+  `<img alt="...">`           img
+  `<ul>` / `<ol>`             list
+  `<li>`                      listitem
+  `<table>`                   table
+  `<tr>`                      row
+  `<th>`                      columnheader or rowheader
+  `<td>`                      cell
+
+**Note:** These are common implicit roles. The actual role depends on
+HTML semantics and attributes. A plain `<div>` or `<span>` does not
+automatically have an interactive role.
+
+## 4. Examples
+
+### A. Button
+
+HTML:
+
+``` html
+<button>Submit</button>
 ```
 
-### Textbox
-
 ``` javascript
-await page.getByRole('textbox', { name: 'City' }).fill('Pune');
+await page.getByRole('button', { name: 'Submit' }).click();
 ```
 
-### Number input
+### B. Link
 
-For `<input type="number">`, use the `spinbutton` role:
+HTML:
 
-``` javascript
-await page.getByRole('spinbutton', { name: 'Pin Code' }).fill('411014');
+``` html
+<a href="/home">Home</a>
 ```
 
-### Checkbox and radio button
-
 ``` javascript
-await page.getByRole('checkbox', { name: 'I agree' }).check();
-await page.getByRole('radio', { name: 'Male' }).check();
+await page.getByRole('link', { name: 'Home' }).click();
 ```
 
-### Dropdown
+### C. Heading
+
+HTML:
+
+``` html
+<h1>Welcome to Playwright</h1>
+```
+
+``` javascript
+await expect(
+    page.getByRole('heading', { name: 'Welcome to Playwright' })
+).toBeVisible();
+```
+
+### D. Textbox
+
+HTML:
+
+``` html
+<input type="text" aria-label="First Name">
+```
+
+``` javascript
+await page.getByRole('textbox', { name: 'First Name' }).fill('Alex');
+```
+
+### E. Checkbox
+
+HTML:
+
+``` html
+<label>
+    <input type="checkbox"> Remember Me
+</label>
+```
+
+``` javascript
+await page.getByRole('checkbox', { name: 'Remember Me' }).check();
+```
+
+### F. Radio button
+
+HTML:
+
+``` html
+<label>
+    <input type="radio" name="choice"> Option One
+</label>
+```
+
+``` javascript
+await page.getByRole('radio', { name: 'Option One' }).check();
+```
+
+### G. Dropdown
+
+HTML:
+
+``` html
+<label for="country">Country</label>
+<select id="country">
+    <option value="india">India</option>
+    <option value="usa">USA</option>
+</select>
+```
 
 ``` javascript
 await page.getByRole('combobox', { name: 'Country' }).selectOption('india');
 ```
 
-### Heading
+### H. Image
 
-``` javascript
-const mainHeading = page.getByRole('heading', { level: 1 });
-await expect(mainHeading).toHaveText('Welcome to LetCode');
+HTML:
+
+``` html
+<img src="logo.png" alt="Company Logo">
 ```
-
-You can also match the accessible name:
 
 ``` javascript
 await expect(
-  page.getByRole('heading', { name: 'Welcome to LetCode' })
+    page.getByRole('img', { name: 'Company Logo' })
 ).toBeVisible();
 ```
 
-### Table
+## 5. Using Heading Level
 
-``` javascript
-const table = page.getByRole('table');
-await expect(table).toBeVisible();
-```
-
-### Status message
-
-A plain `<div>` does not automatically have the `status` role. If the
-markup exposes it:
+HTML:
 
 ``` html
-<div role="status">Form submitted successfully</div>
+<h1>Login Page</h1>
+<h2>User Details</h2>
+<h3>Personal Information</h3>
 ```
 
-then:
-
 ``` javascript
-await expect(page.getByRole('status'))
-  .toHaveText('Form submitted successfully');
+await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+await expect(page.getByRole('heading', { level: 2 })).toBeVisible();
+await expect(page.getByRole('heading', { level: 3 })).toBeVisible();
 ```
 
-## 7. Useful options
-
-  -----------------------------------------------------------------------
-  Option                              Purpose
-  ----------------------------------- -----------------------------------
-  `name`                              Match the accessible name
-
-  `exact`                             Require an exact name match
-
-  `checked`                           Filter by checked state
-
-  `disabled`                          Filter by disabled state
-
-  `expanded`                          Filter by expanded state
-
-  `includeHidden`                     Include elements normally excluded
-                                      from role matching
-
-  `level`                             Filter headings by level
-
-  `pressed`                           Filter by pressed state
-
-  `selected`                          Filter by selected state
-  -----------------------------------------------------------------------
-
-Examples:
+Combine the heading name and level:
 
 ``` javascript
-// Exact accessible-name match
-page.getByRole('button', { name: 'Login', exact: true });
+await expect(
+    page.getByRole('heading', { name: 'Login Page', level: 1 })
+).toBeVisible();
+```
 
-// Case-insensitive regular-expression match
-page.getByRole('button', { name: /login/i });
+## 6. Useful Options
 
-// Only level-one headings
-page.getByRole('heading', { level: 1 });
+### A. name
 
-// Find a checked checkbox
-page.getByRole('checkbox', { name: 'I agree', checked: true });
+``` javascript
+await page.getByRole('button', { name: 'Submit' }).click();
+```
 
-// Find a disabled button
+### B. exact
+
+Accessible-name matching is case-insensitive and can match a substring
+by default. Use `exact: true` for an exact match.
+
+``` javascript
+await page.getByRole('button', {
+    name: 'Submit',
+    exact: true
+}).click();
+```
+
+This can distinguish `Submit` from `Submit Form`.
+
+### C. level
+
+``` javascript
+page.getByRole('heading', { name: 'Login', level: 1 });
+```
+
+### D. checked
+
+``` javascript
+page.getByRole('checkbox', { checked: true });
+```
+
+### E. disabled
+
+``` javascript
 page.getByRole('button', { name: 'Submit', disabled: true });
 ```
 
-By default, string name matching is case-insensitive and
-substring-based. Set `exact: true` when an exact match is needed.
-Regular expressions can be used for flexible matching.
-
-## 8. Assertions with `getByRole()`
+### F. selected
 
 ``` javascript
-// Visible
-await expect(page.getByRole('button', { name: 'Submit' })).toBeVisible();
-
-// Enabled
-await expect(page.getByRole('button', { name: 'Submit' })).toBeEnabled();
-
-// Disabled
-await expect(page.getByRole('button', { name: 'Submit' })).toBeDisabled();
-
-// Checked
-await expect(page.getByRole('checkbox', { name: 'I agree' })).toBeChecked();
-
-// Text validation
-await expect(page.getByRole('heading', { level: 1 }))
-  .toHaveText('Welcome');
+page.getByRole('option', { selected: true });
 ```
 
-## 9. `getByRole()` compared with other locators
-
-  Locator                Identifies an element using
-  ---------------------- ----------------------------------------------------
-  `getByRole()`          ARIA role and optionally accessible name
-  `getByLabel()`         Associated label or accessible label
-  `getByText()`          Text content
-  `getByPlaceholder()`   Placeholder attribute
-  `getByTestId()`        Test ID attribute
-  `getByAltText()`       Image alternative text
-  `getByTitle()`         Title attribute
-  `locator()`            CSS selector, XPath, or another supported selector
-
-Example: these can locate the same labelled text input, but use
-different identifying information:
+### G. expanded
 
 ``` javascript
-page.getByRole('textbox', { name: 'First Name:' });
-page.getByLabel('First Name:');
-page.getByPlaceholder('Enter your first name');
-page.getByTestId('form-firstname');
+page.getByRole('button', { expanded: true });
 ```
 
-## 10. Common mistakes
+## 7. Filtering and Chaining
 
-1.  **Using the wrong role:** `<input type="number">` is normally a
-    `spinbutton`, not a `textbox`.
-2.  **Assuming every tag has a role:** a plain `<div>` does not normally
-    have an implicit role.
-3.  **Confusing placeholder and accessible name:** a placeholder does
-    not automatically become a label.
-4.  **Ignoring duplicate matches:** if multiple elements have the same
-    role and name, make the locator more specific.
-5.  **Adding unnecessary scrolling:** actions such as `click()` and
-    `fill()` automatically scroll the target into view when needed. An
-    explicit `scrollIntoViewIfNeeded()` is usually unnecessary.
+Use other locator methods to narrow down the matching elements.
 
-## 11. Practice exercises
+HTML:
 
-On a practice website, try to locate:
+``` html
+<section>
+    <h2>Login</h2>
+    <button>Submit</button>
+</section>
+```
 
-1.  A link named `Form Authentication`.
-2.  A button named `Login`.
-3.  A textbox labelled `Username`.
-4.  A textbox labelled `Password`.
-5.  A number input labelled `Pin Code`.
-6.  A heading at level 1.
-7.  A checkbox labelled `I agree`.
+``` javascript
+await page.locator('section')
+    .filter({ has: page.getByRole('heading', { name: 'Login' }) })
+    .getByRole('button', { name: 'Submit' })
+    .click();
+```
 
-For each one, try an appropriate action or assertion.
+## 8. Assertions
 
-## 12. Interview questions
+``` javascript
+// Verify heading is visible
+await expect(
+    page.getByRole('heading', { name: 'Login Page' })
+).toBeVisible();
 
-1.  What is `getByRole()` in Playwright?
-2.  What is an ARIA role?
-3.  What is an accessible name?
-4.  What role does `<input type="number">` expose?
-5.  What is the difference between `getByRole()` and `getByLabel()`?
-6.  Can `getByRole()` locate a plain `<div>`?
-7.  What does the `exact` option do?
-8.  How do you locate an `h1` using `getByRole()`?
+// Verify button is enabled
+await expect(
+    page.getByRole('button', { name: 'Submit' })
+).toBeEnabled();
 
-## Official documentation
+// Verify checkbox is checked
+await expect(
+    page.getByRole('checkbox', { name: 'Remember Me' })
+).toBeChecked();
 
--   [Playwright Locator API ---
-    getByRole()](https://playwright.dev/docs/api/class-locator#locator-get-by-role)
--   [Playwright Locators guide](https://playwright.dev/docs/locators)
+// Verify link is visible
+await expect(
+    page.getByRole('link', { name: 'Home' })
+).toBeVisible();
+```
+
+## 9. getByRole() vs getByLabel()
+
+  -----------------------------------------------------------------------
+  Comparison              getByRole()             getByLabel()
+  ----------------------- ----------------------- -----------------------
+  Main purpose            Identifies elements by  Identifies form
+                          role                    controls by associated
+                                                  label
+
+  Buttons                 Yes                     Generally no
+
+  Links                   Yes                     Generally no
+
+  Headings                Yes                     No
+
+  Textboxes               Yes                     Yes
+
+  Checkboxes              Yes                     Yes
+
+  Radio buttons           Yes                     Yes
+
+  Textareas               Yes                     Yes
+
+  Dropdowns               Yes                     Yes, when properly
+                                                  labelled
+  -----------------------------------------------------------------------
+
+Example HTML:
+
+``` html
+<label for="firstname">First Name</label>
+<input type="text" id="firstname">
+```
+
+Both locators can identify this field:
+
+``` javascript
+await page.getByRole('textbox', { name: 'First Name' }).fill('Alex');
+await page.getByLabel('First Name').fill('Alex');
+```
+
+## 10. Important Points to Remember
+
+1.  `getByRole()` identifies elements using their role and accessible
+    name.
+2.  Prefer it for buttons, links, headings and other elements with
+    meaningful roles.
+3.  It can also identify form controls.
+4.  Accessible names can come from visible text, associated labels,
+    `aria-label`, `aria-labelledby`, and other accessibility naming
+    mechanisms.
+5.  Use `exact: true` when an exact accessible-name match is required.
+6.  Use `level` to identify a particular heading level.
+7.  A plain `<div>` does not automatically have a meaningful interactive
+    role.
+8.  Playwright automatically waits for elements to become actionable for
+    actions such as `click()` and `fill()`.
+
+## 11. Common Mistakes
+
+### Mistake 1: Using an incorrect role
+
+Incorrect:
+
+``` javascript
+await page.getByRole('textbox', { name: 'Submit' }).click();
+```
+
+Correct:
+
+``` javascript
+await page.getByRole('button', { name: 'Submit' }).click();
+```
+
+### Mistake 2: Assuming visible text is always the accessible name
+
+The accessible name may differ from visible text. Inspect the HTML and
+accessibility information when a locator does not work.
+
+### Mistake 3: Assuming every HTML element has a role
+
+A plain `<div>` does not automatically behave as a button. Prefer
+semantic HTML and appropriate accessible roles.
+
+## 12. Practice Exercises
+
+1.  Locate an h1 heading using `getByRole()`.
+2.  Locate an h2 heading using its heading level.
+3.  Click a button using its accessible name.
+4.  Click a link using its accessible name.
+5.  Fill a textbox using `getByRole()`.
+6.  Check a checkbox.
+7.  Select a radio button.
+8.  Select an option from a dropdown.
+9.  Verify that a button is disabled.
+10. Verify that a checkbox is checked.
+
+## 13. Official Documentation
+
+-   [Playwright --
+    getByRole()](https://playwright.dev/docs/api/class-page#page-get-by-role)
+-   [Playwright -- Locators](https://playwright.dev/docs/locators)
