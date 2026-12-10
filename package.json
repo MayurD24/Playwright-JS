@@ -1,0 +1,29 @@
+{
+  "name": "playwright-js",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+"scripts": {
+    "test": "cucumber-js",
+    "test:dry": "cucumber-js --dry-run",
+    "test:pretty": "cucumber-js --format pretty"
+},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MayurD24/Playwright-JS.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/MayurD24/Playwright-JS/issues"
+  },
+  "homepage": "https://github.com/MayurD24/Playwright-JS#readme",
+  "dependencies": {
+    "playwright": "^1.65.2"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0"
+  }
+}
