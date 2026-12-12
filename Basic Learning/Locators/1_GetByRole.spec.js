@@ -1,9 +1,5 @@
 import {test, expect} from "@playwright/test";
 
-test.beforeEach(async ({page}) => {
-    await page.goto('https://testing.qaautomationlabs.com/');
-});
-
 // getByRole() =>
 // - Buttons
 // - Links
@@ -17,6 +13,10 @@ test.beforeEach(async ({page}) => {
 // - Tables
 // - Images
 // - Other elements with accessible roles
+
+test.beforeEach(async ({page}) => {
+    await page.goto('https://testing.qaautomationlabs.com/');
+});
 
 test.only('Fill Form: getByRole()', async({page}) => {
     // Navigate to Form

@@ -1,9 +1,5 @@
 import {test, expect} from "@playwright/test";
 
-test.beforeEach(async ({page}) => {
-    await page.goto('https://testing.qaautomationlabs.com/');
-});
-
 // getByLabel() =>
 // - Email fields
 // - Password fields
@@ -11,6 +7,10 @@ test.beforeEach(async ({page}) => {
 // - Radio buttons
 // - Textareas
 // - Other labelled form controls
+
+test.beforeEach(async ({page}) => {
+    await page.goto('https://testing.qaautomationlabs.com/');
+});
 
 test.only('Fill Form: getByLabel()', async({page}) => {
     // Navigate to Form
