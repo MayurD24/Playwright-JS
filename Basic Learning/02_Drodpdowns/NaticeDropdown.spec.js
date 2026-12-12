@@ -1,5 +1,9 @@
 import {test, expect} from "@playwright/test";
 
+// Native/Select Dropdowns =>
+// - For a native HTML <select>, Playwright provides the selectOption() method.
+// - For Verification use .toHaveValue(), .toHaveText()
+
 test.beforeEach(async ({page}) => {
     await page.goto('https://www.playwrightautomation.com/paractice');
     //Open Dropdowns menu
