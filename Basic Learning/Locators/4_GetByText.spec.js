@@ -10,7 +10,7 @@ import {test, expect} from "@playwright/test";
 // - Verifying that expected content appears
 
 test.beforeEach(async ({page}) => {
-    page.goto('https://testing.qaautomationlabs.com/');
+    await page.goto('https://testing.qaautomationlabs.com/');
 })
 
 test.only('Fill form: getByText()', async({page}) => {

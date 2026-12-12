@@ -10,7 +10,7 @@ import {test, expect} from "@playwright/test";
 // - Other form controls whose placeholder is the clearest available identifier
 
 test.beforeEach(async ({page}) => {
-    page.goto('https://testing.qaautomationlabs.com/');
+    await page.goto('https://testing.qaautomationlabs.com/');
 })
 
 test.only('Fill form: getByPlaceholder()', async({page}) => {
