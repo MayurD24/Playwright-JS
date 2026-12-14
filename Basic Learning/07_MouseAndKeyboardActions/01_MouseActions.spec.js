@@ -62,7 +62,7 @@ test.describe('Mouse Actions Test Cases', async() => {
         ).toHaveText('ITALY ✓ Rome')
     })
 
-    test('Test Case 4: Drag and Drop - .down() -> .move() -> .up()', async({page}) => {
+    test('Test Case 5: Drag and Drop - .down() -> .move() -> .up()', async({page}) => {
         const source = page.locator('#drag-paris');
         const target = page.locator('#drop-france');
 
@@ -97,7 +97,7 @@ test.describe('Mouse Actions Test Cases', async() => {
     })
 
 
-    test('Test Case 5: Other Actions - co-ordinate click & scroll, unreliable', async({page}) => {
+    test('Test Case 6: Other Actions - co-ordinate click & scroll, unreliable', async({page}) => {
         // scroll
         await page.mouse.wheel(0, 500)  // Vertical down scroll
         await page.mouse.wheel(0, -300) // Vertical down scroll
