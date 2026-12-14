@@ -96,7 +96,6 @@ test.describe('Mouse Actions Test Cases', async() => {
         await expect(target).toHaveText('FRANCE ✓ Paris')
     })
 
-
     test('Test Case 6: Other Actions - co-ordinate click & scroll, unreliable', async({page}) => {
         // scroll
         await page.mouse.wheel(0, 500)  // Vertical down scroll
