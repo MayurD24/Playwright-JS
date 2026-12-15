@@ -1,3 +1,4 @@
+import {test, expect} from "@playwright/test";
 
 // JavaScript Assertions =>
 // - Executes instantly -> No default timeout, await is not required.
@@ -13,6 +14,7 @@
 // - `toMatch()` -> Match a string against a regular expression
 // - `toThrow()` -> Verify a function throws
 
+// Js Array Function
 const assertions = () => {
 
     // toBe() -> Strict equality
