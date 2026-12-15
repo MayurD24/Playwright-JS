@@ -29,6 +29,7 @@ const assertions = () => {
     expect(['Apple', 'Mango']).toContain('Mango'); // Pass
     expect(['Apple', 'Mango']).toContain('Banana'); // Fail
 
+    // Negative Assertions
     expect(['Apple', 'Mango']).not.toContain('Banana'); // Pass
     expect(['Apple', 'Mango']).not.toContain('Apple'); // Fail
 
