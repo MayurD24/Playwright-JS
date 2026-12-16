@@ -1,11 +1,11 @@
 import {test, expect} from "@playwright/test";
 
-// Important Points =>
+// File Upload =>
 // - `setInputFiles()` is the simplest way to upload files.
 // - `setInputFiles()` works with an actual file input, even if it is hidden.
 // - Use `page.waitForEvent('filechooser')` and then .setFiles(), when you need to handle a file chooser opened by an action.
 
-test.beforeEach('Navigate to the Browser Context, tabs and Windows', async({page}) => {
+test.beforeEach('Navigate to the File Handling', async({page}) => {
     await page.goto('https://www.playwrightautomation.com/practice');
     await page.getByTestId('pp-nav-module-file-handling').click();
     await expect(
