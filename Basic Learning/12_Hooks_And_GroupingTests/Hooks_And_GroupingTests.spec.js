@@ -1,6 +1,6 @@
 import {test, expect} from "@playwright/test";
 
-// Grouping =>
+// Hooks And Grouping =>
 // - `test.describe()` groups tests; it does not make them dependent on one another.
 // - Groups can be nested.
 // - Hooks inside a group apply to tests in that group and its nested groups.
