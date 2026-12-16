@@ -1,4 +1,4 @@
-# 19. Window Handling in Playwright
+# Window Handling in Playwright
 
 ## 1. Overview
 

@@ -1,4 +1,4 @@
-# 11. Dropdowns in JavaScript Playwright
+# Dropdowns in JavaScript Playwright
 
 ## 1. What Is a Dropdown?
 

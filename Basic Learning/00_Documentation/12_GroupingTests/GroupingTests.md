@@ -1,4 +1,4 @@
-# 21. Grouping Tests in Playwright
+# Grouping Tests in Playwright
 
 ## 1. What is Test Grouping?
 

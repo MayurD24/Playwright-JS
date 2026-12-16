@@ -1,4 +1,4 @@
-# 25. Design Pattern - Page Object Model (POM)
+# Design Pattern - Page Object Model (POM)
 
 ## 1. What is Page Object Model?
 

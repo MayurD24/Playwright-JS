@@ -1,4 +1,4 @@
-# 22. Tags in Playwright
+# Tags in Playwright
 
 ## 1. What are Tags?
 

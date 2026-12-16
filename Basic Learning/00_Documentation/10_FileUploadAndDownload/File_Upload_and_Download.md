@@ -1,4 +1,4 @@
-# 20. File Upload & Download in Playwright
+# File Upload & Download in Playwright
 
 ## 1. Overview
 

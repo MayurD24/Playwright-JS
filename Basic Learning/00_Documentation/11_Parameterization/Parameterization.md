@@ -1,4 +1,4 @@
-# 23. Parameterization in Playwright
+# Parameterization in Playwright
 
 ## 1. What is Parameterization?
 

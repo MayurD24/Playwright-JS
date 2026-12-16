@@ -1,4 +1,4 @@
-# 24. Hooks in Playwright
+# Hooks in Playwright
 
 ## 1. What are Hooks?
 
