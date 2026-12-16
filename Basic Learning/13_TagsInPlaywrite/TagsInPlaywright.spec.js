@@ -23,7 +23,7 @@ test('Multiple Tags: Use Array', {tag: ['@smoke', '@regression']}, async ({ page
 });
 
 test.describe('Tag for a Group: Belongs to all Test Cases in that Group',
-    {tag: '@smoke', '@sanity'}, () => {
+    {tag: ['@smoke', '@sanity']}, () => {
 
     test('Test Case 1', async ({ page }) => {
         // Inherits @smoke & @sanity
