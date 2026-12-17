@@ -21,6 +21,7 @@
   },
   "homepage": "https://github.com/MayurD24/Playwright-JS#readme",
   "dependencies": {
+    "csv-parse": "^7.0.3",
     "playwright": "^1.65.2"
   },
   "devDependencies": {

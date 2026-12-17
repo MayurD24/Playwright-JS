@@ -267,7 +267,277 @@ loginData.forEach((data) => {
 - The same data file can be reused by multiple test files.
 - It is easier to manage larger data sets.
 
-## 6. Parameterization with `test.describe()`
+## 6. Reading Test Data from a Text File
+
+Parameterization data does not have to be written directly inside the test file. You can read data from external files and use it to generate tests.
+
+For simple text files, Node.js provides the `fs` module. Its promise-based API works conveniently with `async` / `await`.
+
+Example project structure:
+
+```text
+Playwright JS
+│
+├── testData
+│   └── usernames.txt
+│
+└── Basic Learning
+    └── 23_Parameterization
+        └── Parameterization.spec.js
+```
+
+`testData/usernames.txt`:
+
+```text
+standard_user
+locked_out_user
+problem_user
+```
+
+Read the file before defining the tests:
+
+```js
+import fs from 'node:fs/promises';
+
+const fileContent = await fs.readFile(
+    'testData/usernames.txt',
+    'utf-8'
+);
+
+const usernames = fileContent
+    .split(/\r?\n/)
+    .map(value => value.trim())
+    .filter(value => value !== '');
+```
+
+Use the values to generate tests:
+
+```js
+usernames.forEach(username => {
+
+    test(`Verify login for ${username}`, async ({ page }) => {
+
+        await page.goto('https://www.saucedemo.com/');
+        await page.locator('#user-name').fill(username);
+        await page.locator('#password').fill('secret_sauce');
+        await page.locator('#login-button').click();
+
+        // Add the expected assertion for this username.
+
+    });
+
+});
+```
+
+**How it works:**
+
+1. `fs.readFile()` reads the file asynchronously.
+2. `'utf-8'` returns text rather than a Buffer.
+3. `split(/\r?\n/)` separates the content into lines and supports Windows and Unix line endings.
+4. `trim()` removes surrounding whitespace.
+5. `filter()` removes empty lines.
+6. `forEach()` defines one test for each remaining username.
+
+**Important:** Playwright discovers and defines tests while loading the test file. Read the data before calling `forEach()` to define the tests. Do not try to create tests from data read inside a running test.
+
+## 7. Reading Parameterization Data from a CSV File
+
+CSV files are useful when each test case has multiple values, such as username, password, and expected result.
+
+Example `testData/loginData.csv`:
+
+```csv
+username,password,expectedResult
+standard_user,secret_sauce,success
+invalid_user,secret_sauce,error
+standard_user,wrong_password,error
+```
+
+For reliable CSV handling, install a parser:
+
+```bash
+npm install csv-parse
+```
+
+Read and parse the file:
+
+```js
+import fs from 'node:fs/promises';
+import { parse } from 'csv-parse/sync';
+
+const csvContent = await fs.readFile(
+    'testData/loginData.csv',
+    'utf-8'
+);
+
+const loginData = parse(csvContent, {
+    columns: true,
+    skip_empty_lines: true,
+    trim: true
+});
+```
+
+Generate tests using the parsed records:
+
+```js
+loginData.forEach(data => {
+
+    test(`Login test for ${data.username} - ${data.expectedResult}`,
+        async ({ page }) => {
+
+            await page.goto('https://www.saucedemo.com/');
+            await page.locator('#user-name').fill(data.username);
+            await page.locator('#password').fill(data.password);
+            await page.locator('#login-button').click();
+
+            if (data.expectedResult === 'success') {
+                await expect(page.locator('.title'))
+                    .toHaveText('Products');
+            } else {
+                await expect(page.locator('[data-test="error"]'))
+                    .toBeVisible();
+            }
+
+        });
+
+});
+```
+
+A CSV parser is preferable to manually using `split(',')` because CSV fields can contain commas, quotation marks, or line breaks inside quoted values.
+
+## 8. Writing Test Data to a File
+
+Node.js provides `fs.writeFile()` to write generated data or test results to a file.
+
+Example: write test data to a JSON file.
+
+```js
+import fs from 'node:fs/promises';
+
+const testData = [
+    {
+        username: 'standard_user',
+        password: 'secret_sauce'
+    },
+    {
+        username: 'invalid_user',
+        password: 'secret_sauce'
+    }
+];
+
+await fs.mkdir('testData', { recursive: true });
+
+await fs.writeFile(
+    'testData/generatedLoginData.json',
+    JSON.stringify(testData, null, 4),
+    'utf-8'
+);
+```
+
+**Explanation:**
+
+- `fs.mkdir(..., { recursive: true })` creates the directory if it does not exist.
+- `fs.writeFile()` creates the file if it does not exist.
+- If the file already exists, `writeFile()` replaces its contents by default.
+- `JSON.stringify()` converts a JavaScript value into JSON text.
+- `null, 4` formats the JSON with four spaces of indentation.
+
+## 16. Reading and Writing a File in a Test
+
+Example: write a test result after verifying a page.
+
+```js
+import { test, expect } from '@playwright/test';
+import fs from 'node:fs/promises';
+
+test('Write login result to file', async ({ page }) => {
+
+    await page.goto('https://www.saucedemo.com/');
+    await page.locator('#user-name').fill('standard_user');
+    await page.locator('#password').fill('secret_sauce');
+    await page.locator('#login-button').click();
+
+    await expect(page.locator('.title')).toHaveText('Products');
+
+    const result = {
+        testName: 'Valid Login',
+        status: 'Passed'
+    };
+
+    await fs.mkdir('testResults', { recursive: true });
+    await fs.writeFile(
+        'testResults/loginResult.json',
+        JSON.stringify(result, null, 4),
+        'utf-8'
+    );
+
+});
+```
+
+Read the file later:
+
+```js
+const resultContent = await fs.readFile(
+    'testResults/loginResult.json',
+    'utf-8'
+);
+
+const resultData = JSON.parse(resultContent);
+console.log(resultData.status);
+```
+
+For real test reporting, Playwright reporters are usually a better choice than manually writing individual result files. This example demonstrates Node.js file operations inside a Playwright test.
+
+## 9. Common File System Methods
+
+Use the promise-based API:
+
+```js
+import fs from 'node:fs/promises';
+```
+
+| Method | Purpose |
+|---|---|
+| `fs.readFile(path, 'utf-8')` | Read a text file |
+| `fs.writeFile(path, data, 'utf-8')` | Create or overwrite a file |
+| `fs.appendFile(path, data, 'utf-8')` | Add content to the end of a file |
+| `fs.mkdir(path, { recursive: true })` | Create a directory, including missing parent directories |
+| `fs.access(path)` | Check whether a file or directory can be accessed |
+| `fs.stat(path)` | Get file or directory information |
+| `fs.unlink(path)` | Delete a file |
+
+### Important: Always `await` asynchronous file operations
+
+Correct:
+
+```js
+const content = await fs.readFile('testData/usernames.txt', 'utf-8');
+console.log(content);
+```
+
+Incorrect:
+
+```js
+const content = fs.readFile('testData/usernames.txt', 'utf-8');
+console.log(content);
+```
+
+Without `await`, `content` is a Promise, not the file text. This can lead to output such as `Promise { <pending> }` or incorrect assertions.
+
+## 10. Choosing a Data Source
+
+| Data source | Best suited for |
+|---|---|
+| Array in the test file | Small, simple data sets |
+| Array of objects | Multiple inputs and expected results |
+| JSON file | Structured test data with nested values |
+| CSV file | Tabular test data with rows and columns |
+| Text file | Simple lists of values, one per line |
+
+**Recommendation:** Start with an array of objects while learning parameterization. Use JSON or CSV files when test data becomes larger, needs to be maintained separately, or is shared across multiple test files.
+
+
+## 11. Parameterization with `test.describe()`
 
 You can combine parameterization with test grouping to keep generated tests organized.
 
@@ -298,7 +568,7 @@ All generated tests appear under the **Search Tests** group.
 
 You can also apply group-level hooks, such as `beforeEach()`, to the generated tests.
 
-## 7. Parameterization vs Reusing a Test with Different Data
+## 12. Parameterization vs Reusing a Test with Different Data
 
 Parameterization usually creates a separate test for each data set.
 
@@ -341,7 +611,7 @@ export default defineConfig({
 
 Playwright runs the applicable tests once in each configured project. This is browser/project configuration, rather than manually selecting a browser through a data array.
 
-## 8. Running Parameterized Tests
+## 13. Running Parameterized Tests
 
 Since each data item creates a separate test, you can use normal Playwright test commands.
 
@@ -369,7 +639,7 @@ Run in headed mode:
 npx playwright test "Basic Learning/23_Parameterization/Parameterization.spec.js" --headed
 ```
 
-## 9. Important Points and Best Practices
+## 14. Important Points and Best Practices
 
 1. **Use descriptive test data:** Prefer meaningful property names such as `username`, `password`, and `expectedMessage`.
 2. **Give each generated test a useful title:** Include the relevant input or scenario in the test name.
@@ -381,7 +651,7 @@ npx playwright test "Basic Learning/23_Parameterization/Parameterization.spec.js
 8. **Remember that tests are generated during test-file loading:** The loop defines tests; Playwright executes them later according to its runner configuration.
 9. **Use projects for browser/device coverage:** Do not confuse a data value containing a browser name with actually selecting that browser.
 
-## 10. Quick Reference
+## 15. Quick Reference
 
 | Approach | Use Case |
 |---|---|
@@ -392,7 +662,7 @@ npx playwright test "Basic Learning/23_Parameterization/Parameterization.spec.js
 | `test.describe()` + loop | Group related parameterized tests |
 | Playwright projects | Run tests across browsers, devices, or configurations |
 
-## 11. Common Mistakes
+## 16. Common Mistakes
 
 ### Mistake 1: Using `test.each()` as if it were Jest
 
@@ -430,7 +700,7 @@ Correct: define each generated test at the top level of the file or inside a `te
 
 A variable such as `browserName = 'firefox'` does not change the browser used by the `page` fixture. Configure browser projects in `playwright.config.js` for that purpose.
 
-## 12. Official Documentation
+## 17. Official Documentation
 
 - [Playwright - Parameterize tests](https://playwright.dev/docs/test-parameterize)
 - [Playwright - Test Projects](https://playwright.dev/docs/test-projects)
