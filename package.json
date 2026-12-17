@@ -22,7 +22,8 @@
   "homepage": "https://github.com/MayurD24/Playwright-JS#readme",
   "dependencies": {
     "csv-parse": "^7.0.3",
-    "playwright": "^1.65.2"
+    "playwright": "^1.65.2",
+    "xlsx": "^0.18.5"
   },
   "devDependencies": {
     "@cucumber/cucumber": "^7.3.2",
