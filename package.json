@@ -15,7 +15,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/MayurD24/Playwright-JS/issues"
   },
@@ -25,7 +25,7 @@
     "playwright": "^1.65.2"
   },
   "devDependencies": {
-    "@cucumber/cucumber": "^13.3.0",
+    "@cucumber/cucumber": "^7.3.2",
     "@playwright/test": "^1.65.2"
   }
 }

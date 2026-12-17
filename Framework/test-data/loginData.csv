@@ -1,0 +1,4 @@
+username,password,expected
+standard_user,secret_sauce,success
+
+problem_user,wrong_password,error
