@@ -35,7 +35,6 @@ test.describe('Test Cases for Login', () => {
                     page.locator('[data-test="error"]')
                 ).toContainText('Username and password do not match any user in this service');
             }
-
         })
     })
 })
