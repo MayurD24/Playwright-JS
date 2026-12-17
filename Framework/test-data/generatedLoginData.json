@@ -1,0 +1,10 @@
+[
+    {
+        "username": "standard_user",
+        "password": "secret_sauce"
+    },
+    {
+        "username": "invalid_user",
+        "password": "secret_sauce"
+    }
+]
